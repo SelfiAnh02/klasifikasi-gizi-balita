@@ -1,0 +1,162 @@
+[
+  {
+    "no": 1,
+    "name": "Arsyad Pratama",
+    "age": 6,
+    "height": 61,
+    "gender": "male",
+    "label": "Gizi Baik"
+  },
+  {
+    "no": 2,
+    "name": "Dinda Maharani",
+    "age": 7,
+    "height": 63,
+    "gender": "female",
+    "label": "Gizi Baik"
+  },
+  {
+    "no": 3,
+    "name": "Rizky Akbar",
+    "age": 9,
+    "height": 69,
+    "gender": "male",
+    "label": "Gizi Baik"
+  },
+  {
+    "no": 4,
+    "name": "Salsabila A",
+    "age": 10,
+    "height": 71,
+    "gender": "female",
+    "label": "Gizi Lebih"
+  },
+  {
+    "no": 5,
+    "name": "Galang Prasetyo",
+    "age": 12,
+    "height": 73,
+    "gender": "male",
+    "label": "Gizi Kurang"
+  },
+  {
+    "no": 6,
+    "name": "Intan Safira",
+    "age": 13,
+    "height": 76,
+    "gender": "female",
+    "label": "Gizi Lebih"
+  },
+  {
+    "no": 7,
+    "name": "Kevin Aditya",
+    "age": 14,
+    "height": 78,
+    "gender": "male",
+    "label": "Gizi Lebih"
+  },
+  {
+    "no": 8,
+    "name": "Nabila Putri",
+    "age": 16,
+    "height": 80,
+    "gender": "female",
+    "label": "Gizi Baik"
+  },
+  {
+    "no": 9,
+    "name": "Rafi Ramadhan",
+    "age": 18,
+    "height": 81,
+    "gender": "male",
+    "label": "Gizi Kurang"
+  },
+  {
+    "no": 10,
+    "name": "Zahra Kirana",
+    "age": 20,
+    "height": 83,
+    "gender": "female",
+    "label": "Gizi Kurang"
+  },
+  {
+    "no": 11,
+    "name": "Fadil Anwar",
+    "age": 24,
+    "height": 88,
+    "gender": "male",
+    "label": "Gizi Baik"
+  },
+  {
+    "no": 12,
+    "name": "Maya Nuraini",
+    "age": 25,
+    "height": 90,
+    "gender": "female",
+    "label": "Gizi Lebih"
+  },
+  {
+    "no": 13,
+    "name": "Rangga Dwi",
+    "age": 27,
+    "height": 91,
+    "gender": "male",
+    "label": "Gizi Kurang"
+  },
+  {
+    "no": 14,
+    "name": "Laila Mutiara",
+    "age": 30,
+    "height": 93,
+    "gender": "female",
+    "label": "Gizi Baik"
+  },
+  {
+    "no": 15,
+    "name": "Bima Aryo",
+    "age": 33,
+    "height": 96,
+    "gender": "male",
+    "label": "Gizi Baik"
+  },
+  {
+    "no": 16,
+    "name": "Aulia Rahma",
+    "age": 35,
+    "height": 92,
+    "gender": "female",
+    "label": "Gizi Kurang"
+  },
+  {
+    "no": 17,
+    "name": "Fajar Maulana",
+    "age": 38,
+    "height": 97,
+    "gender": "male",
+    "label": "Gizi Baik"
+  },
+  {
+    "no": 18,
+    "name": "Nasywa Qirani",
+    "age": 40,
+    "height": 96,
+    "gender": "female",
+    "label": "Gizi Kurang"
+  },
+  {
+    "no": 19,
+    "name": "Aldi Saputra",
+    "age": 42,
+    "height": 99,
+    "gender": "male",
+    "label": "Gizi Lebih"
+  },
+  {
+    "no": 20,
+    "name": "Rania Zahira",
+    "age": 45,
+    "height": 101,
+    "gender": "female",
+    "label": "Gizi Kurang"
+  }
+]
