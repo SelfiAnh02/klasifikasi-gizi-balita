@@ -1,3 +1,23 @@
+// ================================
+// DATA PREPROCESSING
+// ================================
+//
+// ================================
+// MODEL TRAINING & PREDICTION
+// ================================
+//
+// ================================
+// MODEL EVALUATION
+// ================================
+//
+// ================================
+// KNN HYPERPARAMETER EXPERIMENT
+// ================================
+//
+// ================================
+// KETERBATASAN MODEL
+// ================================
+//
 // =======================
 // 1. NORMALISASI MIN–MAX
 // =======================
@@ -69,7 +89,7 @@ export function runKNN(input, dataset, k = 3) {
   const combined = dataset.map((d) => ({
     ...d,
     gender: encodeGender(
-      d.gender || d.jenis_kelamin || d["Jenis Kelamin"] || d.sex || d.gender
+      d.gender || d.jenis_kelamin || d["Jenis Kelamin"] || d.sex || d.gender,
     ),
   }));
 
@@ -80,7 +100,7 @@ export function runKNN(input, dataset, k = 3) {
         input.jenis_kelamin ||
         input["Jenis Kelamin"] ||
         input.sex ||
-        input.gender
+        input.gender,
     ),
   };
   combined.push(inputProcessed);
@@ -121,7 +141,7 @@ export function runKNN(input, dataset, k = 3) {
 
   // Tentukan label dengan total bobot tertinggi
   const sortedByWeight = Object.entries(weightVotes).sort(
-    (a, b) => b[1] - a[1]
+    (a, b) => b[1] - a[1],
   );
 
   // Ambil label pemenang + confidence ratio

@@ -33,7 +33,7 @@ export default function DatasetAdmin() {
             "label",
           ];
           return keys.some((k) =>
-            good.includes(k.toLowerCase().replace(/\s|\(|\)/g, ""))
+            good.includes(k.toLowerCase().replace(/\s|\(|\)/g, "")),
           );
         };
 
@@ -100,14 +100,15 @@ export default function DatasetAdmin() {
                 .toString()
                 .trim();
               const age = Number(
-                get("usia_bulan", "Umur (bulan)", "age", "usia", "umur", 0) || 0
+                get("usia_bulan", "Umur (bulan)", "age", "usia", "umur", 0) ||
+                  0,
               );
               const genderRaw = (
                 get("jenis_kelamin", "Jenis Kelamin", "gender", "sex", 1) || ""
               ).toString();
               const height = Number(
                 get("tinggi_cm", "Tinggi Badan (cm)", "height", "tinggi", 2) ||
-                  0
+                  0,
               );
               const rawLabel = (
                 get("status_gizi", "Status Gizi", "status", "label", 3) ||
@@ -126,7 +127,7 @@ export default function DatasetAdmin() {
               const bmi =
                 weight > 0 && height > 0
                   ? Math.round(
-                      (weight / ((height / 100) * (height / 100))) * 10
+                      (weight / ((height / 100) * (height / 100))) * 10,
                     ) / 10
                   : 0;
 
@@ -162,14 +163,14 @@ export default function DatasetAdmin() {
               } catch (err) {
                 console.error("Fallback parse failed:", err);
                 alert(
-                  "Gagal mem-parsing file CSV. Pastikan file valid dan coba lagi."
+                  "Gagal mem-parsing file CSV. Pastikan file valid dan coba lagi.",
                 );
               }
             };
             reader.onerror = (err) => {
               console.error("FileReader error:", err);
               alert(
-                "Gagal membaca file. Pastikan file dapat dibaca dan coba lagi."
+                "Gagal membaca file. Pastikan file dapat dibaca dan coba lagi.",
               );
             };
             reader.readAsText(f);
@@ -189,14 +190,14 @@ export default function DatasetAdmin() {
             } catch (err) {
               console.error("CSV parse failed (complete callback):", err);
               alert(
-                "Gagal mem-parsing file CSV. Pastikan file valid dan coba lagi."
+                "Gagal mem-parsing file CSV. Pastikan file valid dan coba lagi.",
               );
             }
           };
           reader.onerror = (err) => {
             console.error("FileReader error:", err);
             alert(
-              "Gagal membaca file. Pastikan file dapat dibaca dan coba lagi."
+              "Gagal membaca file. Pastikan file dapat dibaca dan coba lagi.",
             );
           };
           reader.readAsText(f);

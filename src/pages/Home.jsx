@@ -5,7 +5,14 @@ import ErrorBoundary from "../components/ErrorBoundary";
 import { useApp } from "../context/AppContext";
 
 import { runKNN } from "../utils/knn";
-import { getMetrics, trainTestSplit } from "../utils/metrics";
+import {
+  getMetrics,
+  printEvaluation,
+  knnKExperiment,
+  printKExperiment,
+  trainTestSplit,
+  metricsToCSV,
+} from "../utils/metrics";
 
 export default function Home() {
   const { dataset } = useApp();
@@ -13,6 +20,7 @@ export default function Home() {
   // --- EVALUASI MODEL KNN ---
   // Hanya evaluasi jika dataset cukup besar dan ada label
   let evalResult = null;
+  let kExperimentResults = null;
   if (dataset && dataset.length > 30) {
     // Split train/test
     const { train, test } = trainTestSplit(dataset, 0.2);
@@ -25,7 +33,42 @@ export default function Home() {
       yTrue.push(row.label);
       yPred.push(label);
     });
+    // 1. Evaluasi model (confusion matrix, precision, recall, F1, macro/weighted avg)
     evalResult = getMetrics(yTrue, yPred);
+    // 2. Cetak hasil evaluasi ke console (untuk laporan ilmiah)
+    printEvaluation(evalResult);
+    // 3. Eksperimen beberapa nilai K (3,5,7,9,11)
+    kExperimentResults = knnKExperiment(dataset, runKNN, [3, 5, 7, 9, 11], 0.2);
+    // 4. Cetak hasil eksperimen K ke console
+    printKExperiment(kExperimentResults);
+  }
+  {
+    /*
+        === CONTOH OUTPUT CONSOLE ===
+        === CONFUSION MATRIX ===
+        |            Normal      Pendek      Sangat Pendek|
+        | Normal     12          1           0           |
+        | Pendek     2           10          1           |
+        | Sangat Pendek0         1           8           |
+
+        === PER-CLASS METRICS ===
+        Label            Precision  Recall     F1-score   Support
+        Normal           80.0       92.3       85.7       13
+        Pendek           83.3       76.9       80.0       13
+        Sangat Pendek    88.9       88.9       88.9       9
+
+        Akurasi:  84.62%
+        Macro avg: Precision 84.1 Recall 86.0 F1 84.9
+        Weighted avg: Precision 84.2 Recall 84.6 F1 84.7
+
+        === KNN HYPERPARAMETER EXPERIMENT ===
+        K   Akurasi (%)
+        3   84.62
+        5   82.05
+        7   79.49
+        9   76.92
+        11  74.36
+      */
   }
 
   // fallback textual distribution if chart fails
@@ -84,6 +127,30 @@ export default function Home() {
               >
                 Test split 80/20
               </span>
+              <button
+                style={{ marginLeft: 8 }}
+                onClick={() => {
+                  try {
+                    const csv = metricsToCSV(evalResult);
+                    const blob = new Blob([csv], {
+                      type: "text/csv;charset=utf-8;",
+                    });
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement("a");
+                    a.href = url;
+                    a.download = `knn_evaluation_${Date.now()}.csv`;
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    URL.revokeObjectURL(url);
+                  } catch (err) {
+                    console.error("Failed to export CSV:", err);
+                    alert("Gagal mengekspor CSV. Lihat console untuk detail.");
+                  }
+                }}
+              >
+                Download CSV
+              </button>
             </div>
             <div>
               Akurasi: <b>{(evalResult.accuracy * 100).toFixed(1)}%</b>
