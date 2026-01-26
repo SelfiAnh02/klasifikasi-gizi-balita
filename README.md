@@ -1,31 +1,36 @@
-# Klasifikasi Gizi Balita
+# Toddler Nutrition Classification
 
-A simple application to help classify nutritional status for toddlers (balita) using commonly collected measurements: age (months), weight (kg), height (cm), and BMI. It’s designed for quick assessments and local record keeping.
+A simple application to help classify nutritional status for toddlers using common measurements: age (months), weight (kg), height (cm), and BMI. It is designed for quick assessments and local record keeping.
 
-## Fitur Utama
+## Key Features
 
-- Penilaian cepat: isi nama, usia, berat, dan tinggi; BMI dihitung otomatis.
-- Hasil instan: status gizi ditampilkan segera setelah penilaian.
-- Riwayat: simpan penilaian dan ekspor riwayat sebagai CSV.
-- Kelola dataset: impor CSV untuk memperbarui data referensi.
-- Offline-first: data tersimpan secara lokal di perangkat Anda.
+- Quick assessment: enter name, age, weight, and height; BMI is calculated automatically.
+- Instant results: the nutrition status appears right after saving an assessment.
+- History: save assessments and export the history as CSV.
+- Dataset management: import CSV to update the reference dataset.
+- Offline-first: your data is stored locally on your device.
 
-## Cara Menggunakan
+## How to Use
 
-- Buka halaman Penilaian Baru, isi data balita, lalu simpan untuk melihat hasil klasifikasi.
-- Lihat Riwayat untuk meninjau, mencari, dan mengekspor penilaian sebelumnya.
-- Gunakan Dataset Admin untuk mengimpor atau memperbarui dataset referensi dalam format CSV.
+- Open New Assessment, fill in the child’s data, then save to see the classification result.
+- Open History to review, search, and export past assessments.
+- Use Dataset Admin to import or update the reference dataset in CSV format.
 
-## Format CSV (Opsional)
+## CSV Format (Optional)
 
-Untuk impor dataset, gunakan header berikut agar data dikenali dengan benar:
-`nama_balita,usia_bulan,berat_kg,tinggi_cm,bmi,status_gizi` (BMI dapat dikosongkan dan akan dihitung otomatis).
+For dataset import, use the following headers so data is recognized correctly:
+`child_name,age_months,weight_kg,height_cm,bmi,nutrition_status`
 
-## Catatan Penting
+Notes:
 
-- Aplikasi ini bertujuan edukasi dan pendukung keputusan awal; bukan pengganti diagnosis profesional.
-- Data Anda disimpan secara lokal di perangkat dan tidak dikirim ke server.
+- `bmi` can be left empty and will be calculated automatically.
+- If your existing file uses different headers, rename them to match the format above.
 
-## Dukungan
+## Important Notes
 
-Jika menemukan bug atau memiliki saran, silakan buka isu atau hubungi pengelola proyek.
+- This app is for educational and decision-support purposes only; it is not a substitute for professional medical diagnosis.
+- Your data is stored locally on your device and is not sent to a server.
+
+## Support
+
+If you find a bug or have suggestions, please open an issue or contact the project maintainer.
